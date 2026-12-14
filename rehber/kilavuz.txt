@@ -13,12 +13,11 @@ sorularinin tamamina tek bakista cevap verebilmeniz icin hazirlandi.
 --------------------------------------------------------------------------------
 
 RAYL-B-OYUN/
-├── main.c                              --> [ANA KOD - ACIKLAMALI]
-│                                           Oyunun tum C kodunu icerir. Her
-│                                           fonksiyonun ve onemli satirin yaninda
-│                                           Turkce // aciklamasi vardir. VS Code'da
-│                                           F5'e basinca bu dosya derlenir.
-│                                           Sunuma calisirken buradan calisin!
+├── main.c                              --> [TESLIM KODU - YORUMSUZ & SADE]
+│                                           Oyunun tum C kodunu icerir (424 satir).
+│                                           VS Code'da F5'e basinca bu dosya
+│                                           derlenir ve oyun.exe uretilir.
+│                                           EDS'ye yuklenecek olan dosya budur.
 │
 ├── bolum1.txt                          --> [1. BOLUM HARITASI - 10x15]
 │                                           Dortgen sutunlu antik salon haritasi.
@@ -43,57 +42,47 @@ RAYL-B-OYUN/
 │                                           Oyun kapatilip tekrar acildiginda
 │                                           Baslik Ekraninda okunup gosterilir.
 │
+├── README.txt                          --> [EDS TESLIM README DOSYASI]
+│                                           Foyun 9. sayfasinda zorunlu tutulan
+│                                           7 basligi icerir (teslimden once
+│                                           soyadlarinizi eklemeyi unutmayin!).
+│
 ├── oyun.exe                            --> [DERLENMIS OYUN]
 │                                           F5 veya Makefile ile uretilen
 │                                           calistirilabilir Windows programi.
-│                                           (.gitignore sayesinde GitHub'a gitmez.)
 │
 ├── Makefile                            --> [DERLEME TARIFI]
 │                                           GCC derleyicisine raylib kutuphanesini
 │                                           (C:/raylib) nasil baglayacagini soyler.
-│                                           VS Code'daki F5 bu dosyayi kullanir.
-│
-├── README.md                           --> [CANLI PROJE HAFIZASI]
-│                                           Proje surecinde aldigimiz kararlari,
-│                                           yol haritasini ve son durumu tutar.
-│
-├── kilavuz.txt                         --> [BU DOSYA - SUNUM REHBERI]
-│                                           Klasor agaci, kod anatomisi ve canli
-│                                           kod degisikligi kopya kagidi.
 │
 ├── .gitignore                          --> [GIT HARIC LISTESI]
-│                                           oyun.exe gibi gecici/derlenmis
-│                                           dosyalarin GitHub'a yuklenmesini onler.
+│                                           oyun.exe gibi derlenmis dosyalarin
+│                                           GitHub'a yuklenmesini onler.
 │
 ├── main.code-workspace                 --> [VS CODE CALISMA ALANI]
 │                                           VS Code dosya iliskilendirme ayari.
 │
-├── teslim/
-│   └── main.c                          --> [YORUMSUZ SADE SURUM]
-│                                           Ana klasordeki main.c ile birebir ayni
-│                                           oyunu calistirir, sadece // yorumlari
-│                                           yoktur (424 satir). Alt klasorde oldugu
-│                                           icin VS Code F5'i etkilemez.
+├── rehber/                             --> [CALISMA VE SUNUM REHBERI KLASORU]
+│   ├── main.c                          --> Her fonksiyonu ve onemli satiri
+│   │                                       Turkce // aciklamali calisma surumu.
+│   │                                       Sunuma buradan calisin!
+│   ├── kilavuz.txt                     --> Bu dosya: klasor agaci, fonksiyon
+│   │                                       ozetleri ve canli kod degisikligi
+│   │                                       kopya kagidi.
+│   └── README.md                       --> Proje hafizasi ve yol haritasi.
 │
 ├── .vscode/                            --> [VS CODE F5 AYARLARI]
-│   ├── tasks.json                      --> F5'e basinca mingw32-make ile main.c'yi
-│   │                                       derleyip oyun.exe ureten gorev ayari.
-│   ├── launch.json                     --> Derlenen oyun.exe'yi GDB ile baslatan
-│   │                                       ayar (Turkce karakter hatasi olmasin
-│   │                                       diye kisa yol kullanir).
-│   ├── c_cpp_properties.json           --> VS Code'un raylib.h dosyasini tanimasi
-│   │                                       ve kirmizi cizgi vermemesi icin ayar.
-│   └── settings.json                   --> .o ve .exe dosyalarini sol menude gizler.
+│   ├── tasks.json                      --> F5 ile mingw32-make calistirir.
+│   ├── launch.json                     --> oyun.exe'yi GDB ile baslatir.
+│   ├── c_cpp_properties.json           --> raylib.h tanima ayari.
+│   └── settings.json                   --> .o/.exe dosyalarini gizler.
 │
 ├── Bunu oku/
-│   └── donem_projesi_foyu.pdf          --> [HOCANIN PROJE FOYU]
-│                                           Tum kurallar, puanlama rubrigi ve
-│                                           teslim gereksinimleri burada yazar.
+│   ├── donem_projesi_foyu.pdf          --> Hocanin donem projesi foyu.
+│   └── ALGORİTMA/ (c1.pdf - c12.pdf)   --> Ders slaytlari.
 │
 └── resources/
-    └── raylib_cheatsheet_v5.5.pdf      --> [RAYLIB HIZLI BASVURU]
-                                            raylib fonksiyonlarinin resmi ozet
-                                            listesi (DrawRectangle, DrawText vb.).
+    └── raylib_cheatsheet_v5.5.pdf      --> raylib hizli basvuru PDF'i.
 
 --------------------------------------------------------------------------------
 2. HARITA (.txt) HUCRE KODLARI - HOCA SORARSA EZBERDE OLSUN

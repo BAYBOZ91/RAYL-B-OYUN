@@ -1,0 +1,2 @@
+10-20 saniyelik (en fazla 15 MB) oynanis GIF kaydinizi "oynanis.gif" adiyla bu klasore kaydedin.
+Sonra bu GIF'i build/BeratSen_EgemenGulacar_CENG111_Proje.zip icine surukleyip birakarak (veya yeniden zipleyerek) EDS'ye yukleyin.

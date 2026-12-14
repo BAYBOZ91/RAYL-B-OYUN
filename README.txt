@@ -4,8 +4,8 @@
 
 1. EKIP UYELERI (AD, SOYAD VE OGRENCI NUMARALARI)
 --------------------------------------------------------------------------------
-- Berat  [SOYADINIZI YAZIN]  -  26253049
-- Egemen [SOYADINIZI YAZIN]  -  25253023
+- Berat Sen       -  26253049
+- Egemen Gulacar  -  25253023
 
 2. SECILEN PROJE ALTERNATIFI
 --------------------------------------------------------------------------------
@@ -73,11 +73,11 @@ B) Kalici Kayit Dosyasi (maceraci_rapor.txt):
 
 7. EKIP GOREV PAYLASIMI
 --------------------------------------------------------------------------------
-- Berat (26253049):
+- Berat Sen (26253049):
   * Harita dosyalari (bolum1.txt, bolum2.txt, bolum3.txt) tasarimi ve haritaYukle()
   * Dosyaya yazma / kalicilik modulu (raporKaydet, raporlariOku - maceraci_rapor.txt)
   * Kabarcik Siralama (bubbleSort) ve hazineTablosuCiz() paneli
-- Egemen (25253023):
+- Egemen Gulacar (25253023):
   * Veri yapilari (Hazine, Maceraci), hareket ve carpismalar (KarakteriHareketEttir)
   * 3 oyun durumu (BASLIK, OYNANIYOR, BITTI), yeniden dogma ve Sari Anahtar mekanigi
   * raylib 2B sahne, renk paleti, arayuz (haritaCiz, arayuzCiz, filigranCiz)
