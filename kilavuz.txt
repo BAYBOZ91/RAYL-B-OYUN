@@ -1,0 +1,221 @@
+================================================================================
+         CENG111 DONEM PROJESI - SUNUM VE PROJE KILAVUZU
+         Ekip: Berat (26253049) & Egemen (25253023)
+         Proje: Alternatif 1 - Zindan Macerasi ve Hazine Avi (raylib / C)
+================================================================================
+
+Bu dosya, sinifta yuz yuze savunma yaparken "hangi dosya ne ise yariyor,
+kodda ne nerede, hoca bir sey degistirmemi isterse nereyi degistirecegim?"
+sorularinin tamamina tek bakista cevap verebilmeniz icin hazirlandi.
+
+--------------------------------------------------------------------------------
+1. PROJE KLASOR AGACI (TREE) VE TUM DOSYALARIN GOREVLERI
+--------------------------------------------------------------------------------
+
+RAYL-B-OYUN/
+├── main.c                              --> [ANA KOD - ACIKLAMALI]
+│                                           Oyunun tum C kodunu icerir. Her
+│                                           fonksiyonun ve onemli satirin yaninda
+│                                           Turkce // aciklamasi vardir. VS Code'da
+│                                           F5'e basinca bu dosya derlenir.
+│                                           Sunuma calisirken buradan calisin!
+│
+├── bolum1.txt                          --> [1. BOLUM HARITASI - 10x15]
+│                                           Dortgen sutunlu antik salon haritasi.
+│                                           Kodun icine gomulu degildir, oyun
+│                                           baslarken fopen/fscanf ile okunur.
+│
+├── bolum2.txt                          --> [2. BOLUM HARITASI - 10x15]
+│                                           Capraz labirent ve kirik kopruler.
+│                                           1. bolumun kapisindan gecince yuklenir.
+│
+├── bolum3.txt                          --> [3. BOLUM HARITASI - 10x15]
+│                                           Ikiz odalar ve taht kapisi haritasi.
+│                                           2. bolum bitince otomatik yuklenir.
+│                                           (Hoca sunumda bu .txt dosyalarindaki
+│                                           sayilari degistirip test edecek!)
+│
+├── maceraci_rapor.txt                  --> [KALICI KAYIT DOSYASI]
+│                                           Oyun bittiginde (kazaninca veya
+│                                           kaybedince) Bubble Sort ile siralanmis
+│                                           altin listesi, kalan hamle ve toplam
+│                                           skor buraya eklenir ("a" modu).
+│                                           Oyun kapatilip tekrar acildiginda
+│                                           Baslik Ekraninda okunup gosterilir.
+│
+├── oyun.exe                            --> [DERLENMIS OYUN]
+│                                           F5 veya Makefile ile uretilen
+│                                           calistirilabilir Windows programi.
+│                                           (.gitignore sayesinde GitHub'a gitmez.)
+│
+├── Makefile                            --> [DERLEME TARIFI]
+│                                           GCC derleyicisine raylib kutuphanesini
+│                                           (C:/raylib) nasil baglayacagini soyler.
+│                                           VS Code'daki F5 bu dosyayi kullanir.
+│
+├── README.md                           --> [CANLI PROJE HAFIZASI]
+│                                           Proje surecinde aldigimiz kararlari,
+│                                           yol haritasini ve son durumu tutar.
+│
+├── kilavuz.txt                         --> [BU DOSYA - SUNUM REHBERI]
+│                                           Klasor agaci, kod anatomisi ve canli
+│                                           kod degisikligi kopya kagidi.
+│
+├── .gitignore                          --> [GIT HARIC LISTESI]
+│                                           oyun.exe gibi gecici/derlenmis
+│                                           dosyalarin GitHub'a yuklenmesini onler.
+│
+├── main.code-workspace                 --> [VS CODE CALISMA ALANI]
+│                                           VS Code dosya iliskilendirme ayari.
+│
+├── teslim/
+│   └── main.c                          --> [YORUMSUZ SADE SURUM]
+│                                           Ana klasordeki main.c ile birebir ayni
+│                                           oyunu calistirir, sadece // yorumlari
+│                                           yoktur (424 satir). Alt klasorde oldugu
+│                                           icin VS Code F5'i etkilemez.
+│
+├── .vscode/                            --> [VS CODE F5 AYARLARI]
+│   ├── tasks.json                      --> F5'e basinca mingw32-make ile main.c'yi
+│   │                                       derleyip oyun.exe ureten gorev ayari.
+│   ├── launch.json                     --> Derlenen oyun.exe'yi GDB ile baslatan
+│   │                                       ayar (Turkce karakter hatasi olmasin
+│   │                                       diye kisa yol kullanir).
+│   ├── c_cpp_properties.json           --> VS Code'un raylib.h dosyasini tanimasi
+│   │                                       ve kirmizi cizgi vermemesi icin ayar.
+│   └── settings.json                   --> .o ve .exe dosyalarini sol menude gizler.
+│
+├── Bunu oku/
+│   └── donem_projesi_foyu.pdf          --> [HOCANIN PROJE FOYU]
+│                                           Tum kurallar, puanlama rubrigi ve
+│                                           teslim gereksinimleri burada yazar.
+│
+└── resources/
+    └── raylib_cheatsheet_v5.5.pdf      --> [RAYLIB HIZLI BASVURU]
+                                            raylib fonksiyonlarinin resmi ozet
+                                            listesi (DrawRectangle, DrawText vb.).
+
+--------------------------------------------------------------------------------
+2. HARITA (.txt) HUCRE KODLARI - HOCA SORARSA EZBERDE OLSUN
+--------------------------------------------------------------------------------
+  0 = Bos zemin (yurulenebilir, #5e6fb5 tonlarinda satranc damasi)
+  1 = Duvar / engel (#2a1622, gecilemez ve HAMLE HARCAMAZ)
+  2 = Dusman tasi / tuzak (2 vurus: ilk vurusta turuncu olur ve 1 hamle gider,
+      ikinci vurusta kirilir ve 1 can + 1 hamle gider; uzerinde sayi yazmaz)
+  3 = Altin / hazine (katalog[5] dizisinden sirayla envantere eklenir)
+  4 = Mavi Anahtar (o bolumde 2 Altin ile birlesince SARI ANAHTAR olur)
+  5 = Oyuncunun baslangic konumu (harita yuklenince 0'a cevrilir)
+  6 = Hamle Tasi (#e4fffe renginde "+", toplaninca +9 hamle verir)
+  9 = Cikis Kapisi (#cebbad, sadece Sari Anahtar olusunca acilir)
+
+--------------------------------------------------------------------------------
+3. main.c ICINDEKI HER FONKSIYON NE ISE YARAR? (SOZLU SAVUNMA ICIN)
+--------------------------------------------------------------------------------
+  1) struct Hazine & struct Maceraci
+     - Hazine: bir altinin id, isim, agirlik, altinDegeri, toplandiMi bilgisini
+       tek pakette tutar.
+     - Maceraci: oyuncunun satir, sutun, kalanHamle, can, anahtarSayisi ve
+       envanter[10] dizisini tek pakette tutar.
+
+  2) sariAnahtarVar(Maceraci o)
+     - Oyuncuda Mavi Anahtar (anahtarSayisi > 0) VE o bolumde en az 2 altin
+       (bolumAltin >= 2) varsa true doner -> kapi acilir!
+
+  3) skorHesapla(Maceraci o)
+     - For dongusuyle envanterdeki tum altinlarin altinDegeri toplamini dondurur.
+
+  4) bubbleSort(Hazine d[], int n, int mod)
+     - FOYDE ZORUNLU KABARCIK SIRALAMA!
+     - Iki ic ice for dongusuyle yan yana duran [j] ve [j+1] elemanlarini
+       karsilastirir, sirasi yanlissa gecici degiskenle yerlerini degistirir.
+     - mod == 1 -> Altin degerine gore BUYUKTEN KUCUGE (< isaretiyle)
+     - mod == 2 -> Agirliga gore KUCUKTEN BUYUGE (> isaretiyle)
+
+  5) raporlariOku() ve raporKaydet()
+     - FOYDE ZORUNLU DOSYA YAZMA VE KALICILIK!
+     - raporKaydet: oyun bitince bubbleSort ile siralanmis altinlari, kalan
+       hamleyi ve skoru "maceraci_rapor.txt" dosyasina "a" (ekleme) modunda yazar.
+     - raporlariOku: oyun acildiginda "r" (okuma) modunda son 6 satiri okuyup
+       Baslik Ekraninda gosterir.
+
+  6) haritaYukle() ve bolumBaslat()
+     - FOYDE ZORUNLU DOSYADAN OKUMA!
+     - bolum1.txt / bolum2.txt / bolum3.txt dosyasini fscanf ile 10x15 matrise
+       okur. 5 gorunce oyuncuyu oraya koyar, 2 gorunce dusmana 2 can verir.
+     - bolumBaslat: yeni bolum acar VEYA oyuncu yaninca hakki varsa (1 hak)
+       mevcut bolumun baslangic noktasinda (5) yeniden dogurur.
+
+  7) KarakteriHareketEttir(Maceraci *oyuncu, int harita[10][15], int hedefSatir, int hedefSutun)
+     - FOYDE ZORUNLU ISARETCI (POINTER) FONKSIYONU!
+     - "Maceraci *oyuncu" isaretci oldugu icin oyuncu->satir seklinde yazariz;
+       boylece kopyayi degil, main() icindeki gercek oyuncuyu degistiririz.
+     - Sinir, duvar, kilitli kapi, 2 vuruslu dusman tasi ve switch-case ile
+       altin/anahtar/hamle tasi/kapi etkilerini uygular.
+
+  8) filigranCiz()
+     - FOYDE ZORUNLU FILIGRAN: Her ekranda sag ustte Berat - 26253049 ve
+       Egemen - 25253023 yazdirir.
+
+  9) hazineTablosuCiz()
+     - Hem I tuşu Envanter Panelinde hem Oyun Bitti ekraninda ortak kullanilir.
+     - Orijinal envanteri bozmadan gecici diziye kopyalar, 0/1/2 tuslarina gore
+       ham (sirasiz) veya bubbleSort sonrasi sirali tabloyu cizer.
+
+  10) haritaCiz() & arayuzCiz()
+     - haritaCiz: 10x15 matrisi raylib sekilleriyle (DrawRectangle, DrawCircle)
+       ekrana basar.
+     - arayuzCiz: ust bilgi cubugu, sagdaki kontrol/sembol/envanter paneli ve
+       alttaki durum mesaj cubugunu cizer.
+
+  11) main()
+     - InitWindow + SetTargetFPS(60) ile pencereyi acar.
+     - while (!WindowShouldClose()) oyun dongusunde 3 durumu (BASLIK, OYNANIYOR,
+       BITTI) yonetir; once klavye/kurallari gunceller, sonra BeginDrawing() ...
+       EndDrawing() arasinda ekrani cizer.
+
+--------------------------------------------------------------------------------
+4. SINIFTA CANLI KOD DEGISIKLIGI (LIVE MODIFICATION) KOPYA KAGIDI
+--------------------------------------------------------------------------------
+Hoca 3-5 dakikada bir kural degistirmenizi isterse NEREI degistireceksiniz:
+
+  - "Tuzaga basinca 1 yerine 2 can gitsin"
+      --> En ustte: #define TUZAK_HASARI 1   --->   2 yap!
+
+  - "Dusman tasi 2 degil 3 vurusta kirilsin"
+      --> En ustte: #define DUSMAN_CANI 2    --->   3 yap!
+
+  - "Baslangic hamlesi 10 degil 15 olsun"
+      --> En ustte: #define ILK_HAMLE 10     --->   15 yap!
+
+  - "Hamle tasi +9 degil +12 versin"
+      --> En ustte: #define HAMLE_BONUSU 9   --->   12 yap!
+
+  - "Her bolumde yeniden dogma hakki 1 degil 2 olsun"
+      --> En ustte: #define BOLUM_HAKKI 1    --->   2 yap!
+
+  - "Bubble Sort altini buyukten kucuge degil kucukten buyuge siralasin"
+      --> bubbleSort() icinde:
+          d[j].altinDegeri < d[j + 1].altinDegeri   --->   < yerine > yaz!
+
+  - "Tuzagin rengini mavi yap"
+      --> haritaCiz() icinde TUZAK satirinda: RED yerine BLUE yaz!
+
+  - "Haritaya yeni kod 7 (Bonus, +50 skor veya +1 Can) ekle"
+      --> 1) En ustte: #define BONUS 7 ekle
+          2) KarakteriHareketEttir() icindeki switch(kod) bloguna:
+             case BONUS: oyuncu->can++; harita[hedefSatir][hedefSutun] = BOS; break;
+          3) haritaCiz() icinde else if (kod == BONUS) { DrawCircle(...); } ekle!
+
+--------------------------------------------------------------------------------
+5. EDS TESLIM KONTROL LISTESI (SON TARIH: 20 ARALIK 2026, 23:59)
+--------------------------------------------------------------------------------
+EDS'ye yuklenecek tek .zip dosyasinin icinde OLMASI GEREKENLER:
+  [ ] main.c (veya teslim/main.c'yi kok dizine main.c olarak koyup test edin)
+  [ ] bolum1.txt, bolum2.txt, bolum3.txt
+  [ ] README.txt (foy sayfa 9'daki 7 basligi icermeli — henuz hazirlanmadi!)
+  [ ] Oynanis GIF'i (10-20 saniye, en fazla 15 MB — henuz cekilmedi!)
+
+NOT: .zip icine oyun.exe, .git klasoru veya Bunu oku/ klasorunu koymaniza
+     gerek yoktur; kodun laboratuvarda (C:\raylib) tek seferde derlendigini
+     teslimden once mutlaka test edin.
+================================================================================

@@ -12,7 +12,7 @@
   - **Berat** – `26253049`
   - **Egemen** – `25253023`
 - **Seçilen Alternatif:** **Alternatif 1 – Zindan Macerası ve Hazine Avı** (Hamle Tabanlı / Turn-Based)
-- **Görsel Tema:** Satranç Zindanı — yeni renk paleti: Zemin `#5e6fb5`, Duvar `#2a1622`, Hamle Taşı `#e4fffe`, Kapı `#cebbad` (Aseprite `32 x 32` PNG'ler çizilince otomatik yüklenecek).
+- **Görsel Tema:** Satranç Zindanı — saf raylib 2B şekilleri (Aseprite kullanılmayacak). Renk paleti: Zemin `#5e6fb5`, Duvar `#2a1622`, Hamle Taşı `#e4fffe`, Kapı `#cebbad`.
 - **EDS Son Yükleme:** **20 Aralık 2026, 23:59** (tek `.zip` arşivi)
 - **Yüz Yüze Savunma:** **21–25 Aralık 2026** (bireysel sözlü açıklama %25 + sınıfta canlı kod değişikliği %25)
 - **Föy Dosyası:** `Bunu oku/donem_projesi_foyu.pdf`
@@ -68,19 +68,9 @@
 
 ---
 
-## 5. Aseprite Görsel Altyapısı (`assets/` — Otomatik Yükleme Hazır!)
+## 5. Sunum Kılavuzu (`kilavuz.txt`)
 
-Kod tarafı (`GorselleriYukle`, `KareGorselCiz`, `GorselleriTemizle`) **tamamen hazır**. Aşağıdaki 12 adet `32 x 32` şeffaf PNG taslağından hangisi Aseprite'ta çizilip `Ctrl+S` yapılırsa bir sonraki `F5`'te **otomatik olarak** oyunda belirir (henüz çizilmemiş boş taslaklar yedek renkli şekil olarak görünür):
-
-- `assets/oyuncu/oyuncu.png` — Oyuncu karakteri
-- `assets/dusman/dusman_tam.png` — 2 canlı düşman taşı
-- `assets/dusman/dusman_catlak.png` — 1 cana düşmüş çatlak düşman taşı
-- `assets/zemin/zemin_acik.png` ve `assets/zemin/zemin_koyu.png` — Satranç zemini (açık/koyu)
-- `assets/duvar/duvar.png` — Duvar / kaya bloğu
-- `assets/altin/altin.png` — Toplanabilir altın
-- `assets/anahtar/anahtar_mavi.png` ve `assets/anahtar/anahtar_sari.png` — Mavi ve Sarı Anahtar
-- `assets/hamle/hamle_tasi.png` — `+9` Hamle Taşı
-- `assets/kapi/kapi_kilitli.png` ve `assets/kapi/kapi_acik.png` — Kilitli ve açık çıkış kapısı
+Aseprite iptal edilip `assets/` klasörü ve tüm PNG yükleme kodları temizlendi. Projedeki tüm dosya/klasörlerin ağaç yapısı, `main.c` fonksiyon açıklamaları ve canlı kod değişikliği kopya kağıdı **`kilavuz.txt`** dosyasına yazıldı.
 
 ---
 
@@ -95,16 +85,19 @@ Kod tarafı (`GorselleriYukle`, `KareGorselCiz`, `GorselleriTemizle`) **tamamen 
 - [x] **Adım 4:** 3 oyun durumu ekranları (Başlık, Oynanıyor, Oyun Bitti / Kazandın)
 - [x] **Adım 5:** `I` tuşu Envanter Paneli + **Bubble Sort** (`0` Ham, `1` Altın, `2` Ağırlık)
 - [x] **Adım 6:** `maceraci_rapor.txt` yazma ve oyun açılışında okuyup gösterme (kalıcılık)
-- [x] **Adım 7:** `assets/` klasörü, 12 adet `32x32` PNG taslağı ve otomatik PNG yükleme/çizme/temizleme altyapısı
-- [ ] **Adım 8 (Sıradaki):** Aseprite çizimlerinin tamamlanıp oyunda test edilmesi, `.txt` değiştirme testi, teslim için zorunlu `README.txt` dosyasının hazırlanması, 10–20 sn oynanış `.gif` kaydı ve `.zip` paketleme
+- [x] **Adım 7:** Aseprite iptal edildi; tüm PNG/doku kodları ve `assets/` temizlenip kod optimize edildi (`teslim/main.c` 424 satır, `main.c` 468 satır) ve **`kilavuz.txt`** sunum rehberi oluşturuldu
+- [ ] **Adım 8 (Sıradaki):** `README.txt` içine soyadları eklemek, `.txt` değiştirme testi, 10–20 sn oynanış `.gif` kaydı ve `.zip` paketleme
 - [ ] **Adım 9:** Berat ve Egemen için sözlü kod anlatımı ve 3–5 dakikalık canlı kod değişikliği provası
 
 ---
 
 ## 7. Yarın Kaldığımız Yerden Nasıl Devam Edeceğiz?
 
-- **Son Çalışma Tarihi:** 5 Aralık 2026
-- **Bugün Bitenler:** Oyunun tüm C/algoritma özellikleri (Adım 1–7) tamamlandı; hem `main.c` hem `teslim/main.c` sıfır hata/uyarı ile derleniyor. `assets/` içindeki 12 PNG taslağı çizime hazır.
+- **Son Çalışma Tarihi:** 14 Aralık 2026
+- **En son:** **Aseprite kaldırıldı + kod sadeleştirildi + `kilavuz.txt` oluşturuldu!**
+  - `assets/` klasörü ve tüm PNG/doku kodları kaldırıldı; `main.c` (açıklamalı) **468 satır**, `teslim/main.c` (yorumsuz) **424 satır** oldu. İkisi de sıfır hata/uyarı ile doğrulandı.
+  - `kilavuz.txt` içine tüm klasör ağacı, dosya görevleri, fonksiyon özetleri ve canlı kod değişikliği kopya kağıdı yazıldı.
+  - **Sıradaki iş:** `README.txt` (teslim için zorunlu), 10–20 sn `.gif` kaydı, `.zip` paketi ve savunma provası.
 - **Yarın İlk Yapılacaklar:**
   1. **Aseprite çizimleri:** `assets/` altındaki `32x32` PNG dosyaları çizilip `F5` ile oyunda görsel kontrol yapılacak.
   2. **Oyun içi son rötuşlar:** Varsa görsel hizalama, harita dengesi veya efekt düzenlemeleri yapılacak.
