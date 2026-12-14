@@ -480,18 +480,18 @@ void haritaCiz(int harita[SATIR][SUTUN], Maceraci o) {
 
             if ((i + j) % 2 == 0) {
                 if (gorseller.zeminAcik.hazir) kareGorselCiz(gorseller.zeminAcik, x, y);
-                else DrawRectangle(x, y, KARE, KARE, (Color){ 32, 30, 52, 255 });
+                else DrawRectangle(x, y, KARE, KARE, (Color){ 94, 111, 181, 255 });
             } else {
                 if (gorseller.zeminKoyu.hazir) kareGorselCiz(gorseller.zeminKoyu, x, y);
-                else DrawRectangle(x, y, KARE, KARE, (Color){ 20, 18, 34, 255 });
+                else DrawRectangle(x, y, KARE, KARE, (Color){ 78, 94, 158, 255 });
             }
 
             int kod = harita[i][j];
             if (kod == DUVAR) {
                 if (gorseller.duvar.hazir) kareGorselCiz(gorseller.duvar, x, y);
                 else {
-                    DrawRectangle(x + 2, y + 2, KARE - 4, KARE - 4, (Color){ 75, 78, 95, 255 });
-                    DrawRectangleLines(x + 2, y + 2, KARE - 4, KARE - 4, (Color){ 115, 120, 145, 255 });
+                    DrawRectangle(x + 2, y + 2, KARE - 4, KARE - 4, (Color){ 42, 22, 34, 255 });
+                    DrawRectangleLines(x + 2, y + 2, KARE - 4, KARE - 4, (Color){ 72, 42, 60, 255 });
                 }
             } else if (kod == TUZAK) {
                 int kalan = dusmanCan[i][j];
@@ -500,7 +500,6 @@ void haritaCiz(int harita[SATIR][SUTUN], Maceraci o) {
                 else {
                     DrawCircle(x + KARE / 2, y + KARE / 2, 15, kalan >= 2 ? RED : ORANGE);
                     DrawCircleLines(x + KARE / 2, y + KARE / 2, 15, WHITE);
-                    DrawText(TextFormat("%d", kalan), x + 19, y + 14, 20, WHITE);
                 }
             } else if (kod == HAZINE) {
                 if (gorseller.altin.hazir) kareGorselCiz(gorseller.altin, x, y);
@@ -517,18 +516,18 @@ void haritaCiz(int harita[SATIR][SUTUN], Maceraci o) {
             } else if (kod == HAMLE_TASI) {
                 if (gorseller.hamleTasi.hazir) kareGorselCiz(gorseller.hamleTasi, x, y);
                 else {
-                    DrawCircle(x + KARE / 2, y + KARE / 2, 13, LIME);
+                    DrawCircle(x + KARE / 2, y + KARE / 2, 13, (Color){ 228, 255, 254, 255 });
                     DrawCircleLines(x + KARE / 2, y + KARE / 2, 13, WHITE);
-                    DrawText("+", x + 18, y + 12, 22, DARKGREEN);
+                    DrawText("+", x + 18, y + 12, 22, (Color){ 25, 65, 55, 255 });
                 }
             } else if (kod == KAPI) {
                 bool acik = sariAnahtarVar(o);
                 if (acik && gorseller.kapiAcik.hazir) kareGorselCiz(gorseller.kapiAcik, x, y);
                 else if (!acik && gorseller.kapiKilitli.hazir) kareGorselCiz(gorseller.kapiKilitli, x, y);
                 else {
-                    DrawRectangle(x + 6, y + 4, KARE - 12, KARE - 8, acik ? GREEN : PURPLE);
-                    DrawRectangleLines(x + 6, y + 4, KARE - 12, KARE - 8, YELLOW);
-                    DrawText("K", x + 18, y + 14, 20, YELLOW);
+                    DrawRectangle(x + 6, y + 4, KARE - 12, KARE - 8, (Color){ 206, 187, 173, 255 });
+                    DrawRectangleLines(x + 6, y + 4, KARE - 12, KARE - 8, acik ? GOLD : (Color){ 42, 22, 34, 255 });
+                    DrawText("K", x + 18, y + 14, 20, acik ? GOLD : (Color){ 42, 22, 34, 255 });
                 }
             }
         }
@@ -579,13 +578,13 @@ void panelCiz(Maceraci o) {
     DrawText("Dusman (2 Vurus)", px + 26, 205, 15, RAYWHITE);
     DrawCircle(px + 10, 238, 7, ORANGE);
     DrawText("Catlak Dusman (1)", px + 26, 230, 15, RAYWHITE);
-    DrawCircle(px + 10, 263, 7, LIME);
+    DrawCircle(px + 10, 263, 7, (Color){ 228, 255, 254, 255 });
     DrawText("Hamle Tasi (+9)", px + 26, 255, 15, RAYWHITE);
     DrawRectangle(px + 4, 283, 12, 12, GOLD);
     DrawText("Altin", px + 26, 281, 15, RAYWHITE);
     DrawCircle(px + 10, 313, 7, SKYBLUE);
     DrawText("Mavi Anahtar", px + 26, 305, 15, RAYWHITE);
-    DrawRectangle(px + 4, 333, 12, 12, sariAnahtarVar(o) ? GREEN : PURPLE);
+    DrawRectangle(px + 4, 333, 12, 12, (Color){ 206, 187, 173, 255 });
     DrawText("Cikis Kapisi", px + 26, 331, 15, RAYWHITE);
 
     DrawText("ENVANTER", px, 368, 18, GOLD);

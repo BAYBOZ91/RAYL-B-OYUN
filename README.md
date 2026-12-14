@@ -12,7 +12,7 @@
   - **Berat** – `26253049`
   - **Egemen** – `25253023`
 - **Seçilen Alternatif:** **Alternatif 1 – Zindan Macerası ve Hazine Avı** (Hamle Tabanlı / Turn-Based)
-- **Görsel Tema:** Satranç Zindanı — kod içi renkler ilk sade halinde bırakıldı; tüm parçalar Aseprite'ta `32 x 32` şeffaf PNG olarak çizilecek ve otomatik yüklenecek.
+- **Görsel Tema:** Satranç Zindanı — yeni renk paleti: Zemin `#5e6fb5`, Duvar `#2a1622`, Hamle Taşı `#e4fffe`, Kapı `#cebbad` (Aseprite `32 x 32` PNG'ler çizilince otomatik yüklenecek).
 - **EDS Son Yükleme:** **20 Aralık 2026, 23:59** (tek `.zip` arşivi)
 - **Yüz Yüze Savunma:** **21–25 Aralık 2026** (bireysel sözlü açıklama %25 + sınıfta canlı kod değişikliği %25)
 - **Föy Dosyası:** `Bunu oku/donem_projesi_foyu.pdf`

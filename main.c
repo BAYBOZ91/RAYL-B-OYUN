@@ -803,16 +803,16 @@ void HaritayiCiz(int harita[SATIR_SAYISI][SUTUN_SAYISI], Maceraci oyuncu)
             int x = HARITA_BASLANGIC_X + sutun * KARE_BOYUTU;
             int y = HARITA_BASLANGIC_Y + satir * KARE_BOYUTU;
 
-            // 1) Zemin karesini ciz (Aseprite PNG cizildiyse onu, yoksa yedek rengi kullan)
+            // 1) Zemin karesini ciz (Aseprite PNG cizildiyse onu, yoksa #5e6fb5 tonlari)
             if ((satir + sutun) % 2 == 0)
             {
                 if (gorseller.zeminAcik.hazir) KareGorselCiz(gorseller.zeminAcik, x, y);
-                else DrawRectangle(x, y, KARE_BOYUTU, KARE_BOYUTU, (Color){ 32, 30, 52, 255 });
+                else DrawRectangle(x, y, KARE_BOYUTU, KARE_BOYUTU, (Color){ 94, 111, 181, 255 }); // #5e6fb5
             }
             else
             {
                 if (gorseller.zeminKoyu.hazir) KareGorselCiz(gorseller.zeminKoyu, x, y);
-                else DrawRectangle(x, y, KARE_BOYUTU, KARE_BOYUTU, (Color){ 20, 18, 34, 255 });
+                else DrawRectangle(x, y, KARE_BOYUTU, KARE_BOYUTU, (Color){ 78, 94, 158, 255 });  // #5e6fb5 koyu tonu
             }
 
             // 2) Hucre koduna gore nesneyi ciz (Aseprite PNG hazirsa PNG, yoksa yedek sekil)
@@ -826,8 +826,9 @@ void HaritayiCiz(int harita[SATIR_SAYISI][SUTUN_SAYISI], Maceraci oyuncu)
                 }
                 else
                 {
-                    DrawRectangle(x + 2, y + 2, KARE_BOYUTU - 4, KARE_BOYUTU - 4, (Color){ 75, 78, 95, 255 });
-                    DrawRectangleLines(x + 2, y + 2, KARE_BOYUTU - 4, KARE_BOYUTU - 4, (Color){ 115, 120, 145, 255 });
+                    // Duvar rengi: #2a1622
+                    DrawRectangle(x + 2, y + 2, KARE_BOYUTU - 4, KARE_BOYUTU - 4, (Color){ 42, 22, 34, 255 });
+                    DrawRectangleLines(x + 2, y + 2, KARE_BOYUTU - 4, KARE_BOYUTU - 4, (Color){ 72, 42, 60, 255 });
                 }
             }
             else if (kod == HUCRE_TUZAK)
@@ -843,10 +844,10 @@ void HaritayiCiz(int harita[SATIR_SAYISI][SUTUN_SAYISI], Maceraci oyuncu)
                 }
                 else
                 {
+                    // Sayi yazmaz; 2 canliyken KIRMIZI, 1 cana dusunce TURUNCU olur
                     Color tasRengi = (kalan >= 2) ? RED : ORANGE;
                     DrawCircle(x + KARE_BOYUTU / 2, y + KARE_BOYUTU / 2, 15, tasRengi);
                     DrawCircleLines(x + KARE_BOYUTU / 2, y + KARE_BOYUTU / 2, 15, WHITE);
-                    DrawText(TextFormat("%d", kalan), x + 19, y + 14, 20, WHITE);
                 }
             }
             else if (kod == HUCRE_HAZINE)
@@ -881,9 +882,10 @@ void HaritayiCiz(int harita[SATIR_SAYISI][SUTUN_SAYISI], Maceraci oyuncu)
                 }
                 else
                 {
-                    DrawCircle(x + KARE_BOYUTU / 2, y + KARE_BOYUTU / 2, 13, LIME);
+                    // Hamle tasi rengi: #e4fffe
+                    DrawCircle(x + KARE_BOYUTU / 2, y + KARE_BOYUTU / 2, 13, (Color){ 228, 255, 254, 255 });
                     DrawCircleLines(x + KARE_BOYUTU / 2, y + KARE_BOYUTU / 2, 13, WHITE);
-                    DrawText("+", x + 18, y + 12, 22, DARKGREEN);
+                    DrawText("+", x + 18, y + 12, 22, (Color){ 25, 65, 55, 255 });
                 }
             }
             else if (kod == HUCRE_KAPI)
@@ -899,10 +901,10 @@ void HaritayiCiz(int harita[SATIR_SAYISI][SUTUN_SAYISI], Maceraci oyuncu)
                 }
                 else
                 {
-                    Color kapiRengi = acik ? GREEN : PURPLE;
-                    DrawRectangle(x + 6, y + 4, KARE_BOYUTU - 12, KARE_BOYUTU - 8, kapiRengi);
-                    DrawRectangleLines(x + 6, y + 4, KARE_BOYUTU - 12, KARE_BOYUTU - 8, YELLOW);
-                    DrawText("K", x + 18, y + 14, 20, YELLOW);
+                    // Kapi rengi: #cebbad (acikken altin cerceveli, kilitliyken koyu cerceveli)
+                    DrawRectangle(x + 6, y + 4, KARE_BOYUTU - 12, KARE_BOYUTU - 8, (Color){ 206, 187, 173, 255 });
+                    DrawRectangleLines(x + 6, y + 4, KARE_BOYUTU - 12, KARE_BOYUTU - 8, acik ? GOLD : (Color){ 42, 22, 34, 255 });
+                    DrawText("K", x + 18, y + 14, 20, acik ? GOLD : (Color){ 42, 22, 34, 255 });
                 }
             }
         }
@@ -986,7 +988,7 @@ void SagPaneliCiz(Maceraci oyuncu)
     DrawCircle(panelX + 10, 238, 7, ORANGE);
     DrawText("Catlak Dusman (1)", panelX + 26, 230, 15, RAYWHITE);
 
-    DrawCircle(panelX + 10, 263, 7, LIME);
+    DrawCircle(panelX + 10, 263, 7, (Color){ 228, 255, 254, 255 });
     DrawText("Hamle Tasi (+9)", panelX + 26, 255, 15, RAYWHITE);
 
     DrawRectangle(panelX + 4, 283, 12, 12, GOLD);
@@ -995,7 +997,7 @@ void SagPaneliCiz(Maceraci oyuncu)
     DrawCircle(panelX + 10, 313, 7, SKYBLUE);
     DrawText("Mavi Anahtar", panelX + 26, 305, 15, RAYWHITE);
 
-    DrawRectangle(panelX + 4, 333, 12, 12, SariAnahtarHazirMi(oyuncu) ? GREEN : PURPLE);
+    DrawRectangle(panelX + 4, 333, 12, 12, (Color){ 206, 187, 173, 255 });
     DrawText("Cikis Kapisi", panelX + 26, 331, 15, RAYWHITE);
 
     // Envanterde sadece Anahtar ve Altin gosterilir
