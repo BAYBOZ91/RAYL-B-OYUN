@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "C:/Users/LENOVO/Desktop/DNEMPR~1/CENG11~1/RAYL-B~1/oyun.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "C:/Users/LENOVO/Desktop/DNEMPR~1/CENG11~1/RAYL-B~1",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/raylib/w64devkit/bin/gdb.exe",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": false
+                }
+            ],
+            "preLaunchTask": "build debug"
+        },
+        {
+            "name": "Run",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "C:/Users/LENOVO/Desktop/DNEMPR~1/CENG11~1/RAYL-B~1/oyun.exe",
+            "args": [],
+            "stopAtEntry": false,
+            "cwd": "C:/Users/LENOVO/Desktop/DNEMPR~1/CENG11~1/RAYL-B~1",
+            "environment": [],
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "C:/raylib/w64devkit/bin/gdb.exe",
+            "preLaunchTask": "build release"
+        }
+    ]
+}

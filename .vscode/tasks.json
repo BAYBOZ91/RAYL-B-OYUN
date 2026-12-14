@@ -1,0 +1,44 @@
+{
+    // Hangi dosya acik olursa olsun klasordeki TUM .c dosyalarini derleyip oyun.exe uretir.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build debug",
+            "type": "process",
+            "command": "C:/raylib/w64devkit/bin/mingw32-make.exe",
+            "args": [
+                "RAYLIB_PATH=C:/raylib/raylib",
+                "PROJECT_NAME=oyun",
+                "OBJS=*.c",
+                "BUILD_MODE=DEBUG"
+            ],
+            "options": {
+                "env": { "PATH": "C:/raylib/w64devkit/bin;${env:PATH}" }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+        {
+            "label": "build release",
+            "type": "process",
+            "command": "C:/raylib/w64devkit/bin/mingw32-make.exe",
+            "args": [
+                "RAYLIB_PATH=C:/raylib/raylib",
+                "PROJECT_NAME=oyun",
+                "OBJS=*.c"
+            ],
+            "options": {
+                "env": { "PATH": "C:/raylib/w64devkit/bin;${env:PATH}" }
+            },
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,36 @@
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:350 Altin
+  Sirali Altinlar: Altin (Kulce)(250), Altin (Kucuk)(100)
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:100 Altin
+  Sirali Altinlar: Altin (Kucuk)(100)
+[BITTI] Bolum:2/3 | Hamle:0 | Skor:500 Altin
+  Sirali Altinlar: Altin (Kulce)(250), Altin (Sikke)(150), Altin (Kucuk)(100)
+[BITTI] Bolum:3/3 | Hamle:0 | Skor:1150 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Saf)(200), Altin (Sikke)(150), Altin (Kucuk)(100), Altin (Kucuk)(100)
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:0 Altin
+  Sirali Altinlar: Yok
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:0 Altin
+  Sirali Altinlar: Yok
+[KAZANDI] Bolum:3/3 | Hamle:4 | Skor:1150 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Saf)(200), Altin (Sikke)(150), Altin (Kucuk)(100), Altin (Kucuk)(100)
+[KAZANDI] Bolum:3/3 | Hamle:4 | Skor:1150 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Saf)(200), Altin (Sikke)(150), Altin (Kucuk)(100), Altin (Kucuk)(100)
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:100 Altin
+  Sirali Altinlar: Altin (Kucuk)(100)
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:350 Altin
+  Sirali Altinlar: Altin (Kulce)(250), Altin (Kucuk)(100)
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:350 Altin
+  Sirali Altinlar: Altin (Kulce)(250), Altin (Kucuk)(100)
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:350 Altin
+  Sirali Altinlar: Altin (Kulce)(250), Altin (Kucuk)(100)
+[KAZANDI] Bolum:3/3 | Hamle:4 | Skor:1150 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Saf)(200), Altin (Sikke)(150), Altin (Kucuk)(100), Altin (Kucuk)(100)
+[KAZANDI] Bolum:3/3 | Hamle:4 | Skor:1150 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Saf)(200), Altin (Sikke)(150), Altin (Kucuk)(100), Altin (Kucuk)(100)
+[KAZANDI] Bolum:3/3 | Hamle:2 | Skor:1150 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Saf)(200), Altin (Sikke)(150), Altin (Kucuk)(100), Altin (Kucuk)(100)
+[BITTI] Bolum:1/3 | Hamle:0 | Skor:350 Altin
+  Sirali Altinlar: Altin (Kulce)(250), Altin (Kucuk)(100)
+[KAZANDI] Bolum:3/3 | Hamle:4 | Skor:1150 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Saf)(200), Altin (Sikke)(150), Altin (Kucuk)(100), Altin (Kucuk)(100)
+[BITTI] Bolum:2/3 | Hamle:0 | Skor:850 Altin
+  Sirali Altinlar: Altin (Sandik)(350), Altin (Kulce)(250), Altin (Sikke)(150), Altin (Kucuk)(100)
